@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вестник Безумия | Топ-10</title>
+    
+    <!-- Подключаем шрифты: глянцевый заголовочный и читабельный основной -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Подключаем Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'magazine': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'mag-dark': '#0a0a0a',
+                        'mag-card': '#171717',
+                        'mag-accent': '#e11d48', // Rose-600
+                        'mag-gold': '#d4af37'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Кастомные стили для эффектов и скроллбара -->
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            background-image: radial-gradient(circle at top right, rgba(225, 29, 72, 0.15), transparent 400px),
+                              radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.1), transparent 400px);
+            background-attachment: fixed;
+        }
+
+        /* Прячем стандартный скроллбар для горизонтальной навигации на мобилках, но оставляем функционал */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .article-card {
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(225, 29, 72, 0.2);
+        }
+
+        .magazine-title {
+            text-shadow: 2px 2px 10px rgba(225, 29, 72, 0.5);
+        }
+        
+        /* Анимация для интерактивной рулетки */
+        @keyframes spinText {
+            0% { transform: translateY(20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .spin-anim {
+            animation: spinText 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased pb-20">
+
+    <!-- Обложка / Хедер -->
+    <header class="pt-16 pb-10 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 pointer-events-none"></div>
+        <p class="text-mag-accent font-semibold tracking-widest uppercase text-xs sm:text-sm mb-2">Еженедельный эксклюзив</p>
+        <h1 class="font-magazine text-5xl sm:text-7xl font-bold text-white mb-4 uppercase tracking-tighter magazine-title">Вестник <br/>Безумия</h1>
+        <p class="text-zinc-400 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+            Топ-10 самых активных, скандальных и неординарных участников чата за эту неделю. 
+        </p>
+    </header>
+
+    <!-- Липкая Навигация (Горячий список) -->
+    <nav class="sticky top-0 z-50 glass-nav py-4 shadow-lg mb-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="text-xs text-zinc-500 uppercase tracking-widest mb-3 text-center sm:text-left font-semibold">Быстрый переход к героям:</p>
+            <div class="flex overflow-x-auto no-scrollbar gap-4 pb-2 snap-x snap-mandatory">
+                <!-- Ссылки на якоря -->
+                <a href="#user-1" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/fRRNs2M.jpg" alt="Настасья" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Настасья</span>
+                </a>
+                <a href="#user-2" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/HpEkwmO.jpg" alt="10 метров" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">10 метров</span>
+                </a>
+                <a href="#user-3" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/UjyhG97.jpg" alt="Самка" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Самка</span>
+                </a>
+                <a href="#user-4" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://placehold.co/400x400/111/fff?text=Access+Denied" alt="Янчик" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Янчик</span>
+                </a>
+                <a href="#user-5" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/UbFbacV.jpg" alt="Баба Ира" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Ира</span>
+                </a>
+                <a href="#user-6" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/xldwgrW.jpg" alt="Ася" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Ася (ᚤᛈᛊ)</span>
+                </a>
+                <a href="#user-7" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/zIcnVEd.jpg" alt="Лера" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Лера</span>
+                </a>
+                <a href="#user-8" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/K4BSRA2.jpg" alt="Даня" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Moonshine</span>
+                </a>
+                <a href="#user-9" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/klOaF5k.jpg" alt="Мразь Наточки" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">Наточка</span>
+                </a>
+                <a href="#user-10" class="snap-start shrink-0 flex flex-col items-center group w-16">
+                    <img src="https://i.imgur.com/JyrLVeo.jpg" alt="Ася 2" class="w-12 h-12 rounded-full object-cover border-2 border-transparent group-hover:border-mag-accent transition-colors duration-300">
+                    <span class="text-[10px] text-center mt-1 text-zinc-400 group-hover:text-white truncate w-full">₳₴Ɏ₳</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 space-y-16">
+
+        <!-- 1. Настасья -->
+        <article id="user-1" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/fRRNs2M.jpg" alt="Настасья" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 1</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">𝐍𝐚𝐬𝐭𝐚𝐬𝐲𝐚🖤</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Тирания, горчичники и слёзы королевы бензоколонки</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Встречайте — бессменный модератор, гроза новичков и главная виртуальная мамочка всея чата. Эта дама умудряется совмещать в себе несочетаемое, переобуваясь в воздухе с грацией циркового акробата.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🌸 Цветочек с замашками маньяка</h3>
+                    <p>Наша героиня искренне считает себя «нежным цветочком» и гордо заявляет, что интимные утехи — это вообще удел маргиналов. Но стоит кому-то перейти ей дорогу, как из цветочка лезут ядовитые шипы: она тут же обещает накинуть на весь чат жесткую порчу, достает виртуальный ремень для наказания непослушных девочек и грозится лично надругаться над своими обидчиками. Отличная демонстрация женственности, Настя, мы безоговорочно верим!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔫 Мафиозная мученица</h3>
+                    <p>Игра в Мафию — это личная непрекращающаяся пытка Настасьи. Она слезно умоляет не убивать ее в самом начале, но злой рок и соигроки абсолютно беспощадны. Умирает она много, часто и с невероятным пафосом. Чего только стоят ее предсмертные крики в боте: от обиженного «Говноеды» и «Пидаласки» до истеричного «Никому не дам ни одного рецепта!». А уж если нашей королеве драмы выпадает роль скучного мирного жителя, начинается великий тильт с угрозами навсегда покинуть игру.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">⛽ Тяжелые будни и горчичные страдания</h3>
+                    <p>Пока в интернете она крутит романы, содержит огромный гарем из «сыновей» и имеет законную виртуальную жену, в реальной жизни всё куда прозаичнее. Наша московская дива устроила в чате настоящую капслок-истерику из-за того, что ей пришлось срочно выходить на смену на заправку из-за внезапной проверки. К тому же, Настасья слегла с жуткой лихорадкой и хроническим тонзиллитом. И чем же лечится эта столичная штучка? Правильно, классическими дедовскими горчичниками, попутно жалуясь на надвигающуюся старость и оторванные от стресса ногти.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔮 Унижения от искусственного интеллекта</h3>
+                    <p>Ну и вишенка на торте: Настасья обожает ботов-предсказателей, но те отвечают ей исключительно черной иронией. Местный таро-бот, вместо обещаний принца на белом коне или сказочных богатств, хладнокровно нагадал, что сегодня на нее просто нагадит некий Антон. Вот она, суровая карма за диктатуру в чате!</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. 10 метров от вас -->
+        <article id="user-2" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/HpEkwmO.jpg" alt="10 метров" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 2</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">10 метров от вас</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Анальный дебошир, Гена и путь в нирвану</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Встречайте легенду чатовских трущоб, женщину со множественным расстройством личности! Сегодня она Олеся, завтра — суровый 42-летний Гена из Йошкар-Олы, у которого за плечами две ходки по 12 лет за изнасилование крупнорогатого скота. Для закрепления статуса наша героиня официально взяла себе ник «анальный дебошир 🍆».</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">💍 Брак, разврат и посадки</h3>
+                    <p>Олеся состоит в счастливом виртуальном браке с Янчиком, но семейные узы для нее — простая формальность. Она в открытую требует от чата скидывать ей «сиси» и «письки». Перед общественностью она исповедалась: на лицо садилась всего раз 15, а все остальное делала исключительно ручками. Дальше — больше: дебоширша призналась, что хочет быть «куколдихой» и вообще возбуждается от инвалидов. И после всего этого разврата она искренне провозглашает себя «адеквалити из риалити».</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🧘‍♀️ Монах, мох и духовное просвещение</h3>
+                    <p>Несмотря на статус главной пошлячки, Олесю тянет к духовному. Ее главная мечта — сменить пол и сбежать послушником в дацан на пожизненно. От мирского дерьма она готова отказаться ради того, чтобы кушать орехи со мхом, пить утреннюю росу, медитировать по 40 часов и уйти в нирвану, как Будда. Правда, пока вместо нирваны она уходит только в жесткие психоделы.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🏥 Бессонница и флешбеки из рехаба</h3>
+                    <p>Духовные скитания осложняются тем, что Олеся не спит уже четвертые сутки. К тому же, она совсем недавно откинулась из нарколожки, где лечилась от алкоголизма, хотя сама уверяет, что врачи-пидорасы ей все наврали про вторую стадию. В рехабе ей не понравилось: кормили отвратительно и курить запрещали. Сейчас Олеся героически держится в завязке, избегая любых триггеров на улице, но периодически её ломает: она плачет по дешевому пиву за 33 рубля и просит других не напоминать ей про былые кутежи. Держись, Гена, мы в тебя верим!</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. Самка -->
+        <article id="user-3" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/UjyhG97.jpg" alt="Самка" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 3</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">💕_Samka_💕</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Сваха, сумка и жертва соседского либидо</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Встречайте Лену — 25-летнюю столичную диву (которая, правда, изначально из-под Самары, но кому это сейчас важно). Наша любимая Самка, которую чат ласково переименовал в Сумку. Она же Яблоко, и, наконец, гордая обладательница самого кричащего ника в истории — «был(а) на хуе давно».</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">💍 Брачное агентство «Насильно в ЗАГС»</h3>
+                    <p>Лена взяла на себя великую миссию — избавить этот дурдом от одиночества. Она официально провозгласила, что «ни один хуй не должен быть свободен», и угрожала насильно переженить всех участников. Сама же сапожница без сапог не осталась: наша сваха благополучно и скоропостижно выскочила замуж за Дмитрия! Правда, статус замужней дамы совершенно не мешает ей раскидываться ролевыми командами «выебать» и «изнасиловать» во все стороны.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔞 Сексуальные травмы и ненависть к материнству</h3>
+                    <p>Пока нормальные люди по ночам спят, Лена пребывает в перманентном шоке. Главные враги ее нервной системы — 45-летние соседи сверху, которые устраивают марафоны страсти в 3 часа ночи. Самка, правда, утверждает, что уже отомстила им «целыми 20 минутами», попутно хвастаясь, что у нее дома тоже имеется своя внушительная коллекция игрушек. А вот чего наша героиня категорически не переносит, так это разговоров про детей и материнство. Стоит кому-то заикнуться о родах, как Лена искренне заявляет, что от этой темы ее сейчас начнет тошнить.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔫 Мафиозный тильт и всеобщий буллинг</h3>
+                    <p>В «Мафии» Лена — это синоним слова «истерика». Ее коронная игровая стратегия — быстро умереть и с того света с отвращением орать: «Пидоры фу!» или ласково называть соигроков «чертями» и «тварями». Вообще, «буллинг Самки» стал официальным видом спорта в этом чате. Ася публично унижает ее прозвищем «Лена-полено», а остальные постоянно требуют, чтобы она закрыла рот. Но наша Сумка не сдается: она требует купить ей пиццу «4 сыра и дьябло», признается в любви к киви и татарским бровям.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. Янчик -->
+        <article id="user-4" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full flex items-center justify-center bg-zinc-900 overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-20"></div>
+                <!-- Заглушка, так как фото нет -->
+                <div class="text-center z-10">
+                    <div class="text-6xl mb-2 text-red-500 font-bold">?</div>
+                    <div class="uppercase tracking-widest text-red-500 border border-red-500 px-4 py-2 font-bold transform -rotate-12 bg-black/50 backdrop-blur-sm">Доступ запрещен</div>
+                </div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full z-20">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 4</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">Янчик</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Кунимэн, камни в печени и философия энергетиков</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card via-mag-card/80 to-transparent"></div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Встречайте, наш сегодняшний герой — Янчик. Парень из суровой Читы, чья жизнь летит на максималках прямо в бездну. Он же гордый обладатель целого списка официальных чатовских наград: «КуниМэн🤏», «Любимый сыночек🎀», «Жертва аборта», «Пиздолиз», «Пиволиз» и «Хочет Арбуз 🍉».</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">💍 Семейные ценности и «Голландский штурвал»</h3>
+                    <p>В личной жизни Яна царит полная идиллия: Олеся благополучно согласилась выйти за него замуж. Правда, Янчик жалуется, что вместо нормального общения получает от супруги сплошной игнор, заявляя: «Ни привета, ни минета, вообще не нужен стал». На претензии к такой формулировке он отвечает просто — это такая старая народная поговорка. При этом статус женатого мужчины совершенно не мешает ему состоять в элитных закрытых клубах чата «Без баб» и «Голландский штурвал». Духовность для него вообще измеряется исключительно постельными утехами.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🏥 Инфаркт в 23: Диета чемпиона</h3>
+                    <p>Здоровье Янчика — это отдельный вид искусства и хоррора. Наш герой спит по 4-5 часов, питается энергетиками, сигаретами и вообще сидит на «хуевом питании». Он искренне признается, что в любой момент может откинуться от инфаркта или инсульта, но ему абсолютно плевать, ведь «мы умрем все рано или поздно, от жизни всё надо брать». В своем «прайме» он глушил исключительно водку и ненавидел пиво, но теперь остепенился. Врачи пугают его камнями в печени, но Янчик философски отмечает: «Хули толку». Зато он знает главную тайну природы: когда вы чувствуете запах свежескошенной травы — знайте, это ее крик о помощи.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🍆 Хроники растущего писюна</h3>
+                    <p>Нельзя не отметить феноменальную эволюцию Янчика в боте-писькомере. Начинал он скромно: бот радостно рапортовал о 22 сантиметрах. Но Ян не сдавался! Спустя время агрегат вырос до 27 см, затем до 37 см, уверенно пробил отметку в 44 см, перемахнул за 54 см и, наконец, достиг титанических 66 сантиметров! И что самое смешное во всей этой истории? С такими внушительными габаритами он всё равно стабильно торчит на 85-м месте в топе чата.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔫 Мафия, «Софа шлюха» и Секс-патруль</h3>
+                    <p>В играх в Мафию стратегия Яна проста как три копейки: первым делом он требует «гасить Софу», потому что «Софа шлюха» и мафия. В свободное время Ян работает в «Секс-патруле», выписывая наказания на месте за «превышение полномочий» и жалуясь, что на лицо садятся «слишком мало». А его главный аргумент в любом споре — это спам бот-командами «Отлизать», «Выебать» и «Уебать».</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 5. Кунис Ира -->
+        <article id="user-5" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/UbFbacV.jpg" alt="Ира" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 5</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">Кунис Ира Алексеевна</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Страпонесса, бабуля и просто салат</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Приветствую! Печатный станок дымится, а это значит, что пришло время разобрать на молекулы саму создательницу этого дурдома, главную Жинку Димы и по совместительству «бабу Иру»! Усаживайтесь поудобнее, мы начинаем прожарку.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🥗 Шок-контент: Эволюция в овощ</h3>
+                    <p>Главная и самая сюрреалистичная новость выпуска — наша многоуважаемая Ира официально стала салатом! Чат буквально захлебнулся мемами и заголовками «БАБА ИРА СТАЛА САЛАТОМ», а остальные участники радостно постановили, что она отлично пойдет «под пивко». Как говорится, от создателя чата до закуски — один шаг! Сама Ира реагирует на свой овощной статус то истерическим смехом, то покорным принятием судьбы.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🚑 Клуб кому за...: Хроники рассыпающейся бабки</h3>
+                    <p>Несмотря на молодой возраст, Ира искренне провозгласила себя «реальной бабушкой» и «корнями этого чата». Ее будни — это жалобы на скачущее давление, от которого слезятся глаза, и воспоминания о том, как она чуть не уехала на скорой. Но не стоит ее недооценивать! Как только дело доходит до раздачи наказаний, от ее старческой немощи не остается и следа.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔨 Диктатура, страпон и «Бан, хуесос»</h3>
+                    <p>Ее методы администрирования — чистое искусство. Стоит кому-то нарушить правила, как Баба Ира достает свой банхаммер и с холодной жестокостью выписывает путевку на выход с гениальной формулировкой: «бан хуесос еби овец (возврат платный, ОСК админа, невменяемый, неспособен вести конструктивный диалог)». На любые возмущения у нее один железный аргумент: «я здесь администратор, муж разрешает». Но власть Иры держится не только на банах. Она гордо носит титул «Ирина страпонесса» и регулярно получает от соигроков мольбы об интиме.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🍿 Кинотеатр строгого режима и допросы</h3>
+                    <p>Как только на горизонте появляется новичок, Ира включает режим следователя: «Привет, я Ира, одна из создателей этого чата! Как зовут, сколько лет, чем увлекаешься?». Никто не проскользнет мимо ее таможни. А по вечерам эта женщина-праздник загоняет всех в Дискорд на просмотр фильмов, строго наказывая сидеть тихо, наслаждаться и не расходиться на титрах. Идеальный баланс между уютной мамочкой и надзирателем колонии строгого режима!</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 6. ᚤᛈᛊᛩᛕᛋᚺ (Ася) -->
+        <article id="user-6" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/xldwgrW.jpg" alt="Ася" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 6</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">ᚤᛈᛊᛩᛕᛋᚺ</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Корейские корни, собачье меню и трагедии в The Sims</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">А вот и тяжелая артиллерия! Обладательница самого нечитаемого рунического ника, королева видеокружков и женщина, чей уровень самоиронии пробивает стратосферу. Встречайте Асю — девушку, которая когда-то благополучно сбежала из Читы и теперь радует нас своим присутствием.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">💅 Нарциссизм на фоне клинического разложения</h3>
+                    <p>Ася — это уникальный медицинский феномен. С одной стороны, она искренне восхищается собой: может записать кружок с заявлением о том, как же охуенно она накрасилась, и признаться, что от восторга буквально целовала себе руки. С другой стороны, её медкарта толще, чем «Война и мир». Наша героиня мучается от жуткой ангины, жалуется на вылезающие вены и сетует, что недавно умудрилась вывернуть себе ключицу, из-за чего подумывает закодироваться. Плюс тяжелое прошлое с РПП. Но главное, что макияж идеальный!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🐶 Рисоед, Чан Хрюк и гастрономические изыски</h3>
+                    <p>В чате развернулась настоящая битва. Местный токсик Петя попытался задеть Асю, обозвав её «рисоедом». Но Ася парировала этот выпад с грацией ниндзя, гордо заявив, что рис она вообще не ест. Зато она охотно поддерживает легенду о том, что она «кореец по бате», и заявляет, что в её роду кушали исключительно собачек. В порыве самоидентификации она даже успела переименовать себя в «Чан Хрюка» и «Паровозика Томаса».</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🧘‍♀️ От тюрьмы до нирваны — один шаг</h3>
+                    <p>Планы на будущее у Аси разнообразные. В один момент она предлагает Олесе сесть в тюрьму по тяжелым статьям, чтобы торговать с зечками хлебом. В другой момент её тянет в буддизм: мечтает питаться мхом, переродиться в камень, гору, а в финале эволюции — стать Лениным. Идеальный карьерный рост!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🎮 Геймерские слезы и цифровые похороны</h3>
+                    <p>Пока нормальные люди плачут из-за реальных проблем, Ася бьется в истерике из-за The Sims. Она искренне признается, что эта игра доводит её до психоза, особенно когда внезапно умирает любимый сим. Трагедия вселенского масштаба решается просто — приходится с позором откатываться на старые сохранения и воскрешать своих пиксельных рабов.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 7. Лера -->
+        <article id="user-7" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/zIcnVEd.jpg" alt="Лера" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 7</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">⚝ 苦味のバラ ⚝</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Экономистка с картами таро, фейс-контроль чата и жертва РЖД</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Разогреваем наши котлы, ведь на повестке дня — Лерка Эклерка! Один из суровых старших админов этого дурдома, потомственная ведьма и по совместительству дипломированный экономист.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🛂 Таможня не дает добро: геноцид малолеток</h3>
+                    <p>Лера — это чатовский пограничник, мимо которого не проскользнет ни одна мышь. Но стоит наивному новичку признаться, что он несовершеннолетний, как Лера без малейшего сожаления выписывает ему перманентный бан. А если кто-то из прибывших медлит с ответом на допросе, она буквально включает таймер обратного отсчета и угрожает выкинуть молчуна. Суровая женщина, никаких поблажек!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔮 Экономика, порчи и Таро Манара</h3>
+                    <p>Несмотря на диплом экономиста, в душе она — самая настоящая чернокнижница в третьем поколении. Эта многогранная личность может не только баланс свести, но и порчу со сглазом навести. В последнее время её особенно привлекает мощная и откровенная колода Таро «Манара».</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🚂 Пытки в поездах и никотиновая ломка</h3>
+                    <p>Недавно наша героиня отправилась в долгое путешествие до Краснодара. Эта поездка превратилась для нее в филиал ада: чужие дети вытрахивали ей мозг, а запрет на курение довел её до того, что она планирует выкупать целое купе, лишь бы спокойно подымить электронку. В качестве компенсации Лера объедается черешней и мечтает сожрать шашлык из утки.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🐾 Шотландцы, мейн-куны и морские свинтусы</h3>
+                    <p>Домашний зоопарк Леры — это отдельный вид финансового мазохизма. Изначально она хотела завести крысу, но стала обладательницей морского свинтуса. А её коты — вредный шотландец и мейн-кун — требуют царского ухода: премиум-корма, взвешивание порций и дорогущие шампуни.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 8. moonshine -->
+        <article id="user-8" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/K4BSRA2.jpg" alt="Moonshine" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 8</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">moonshine</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Жертва Чертаново, магазинных интриг и разбитых телефонов</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">На повестке дня — Даня, он же Кунис Даниил Дмитриевич, один из создателей нашего уютного дурдома. Этот человек искренне считает себя оплотом спокойствия и справедливости, раздавая наказания «с холодной головой», но мы-то знаем, какие демоны кроются за этой маской.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🛒 Рабство под кондиционером</h3>
+                    <p>Пока весь чат деградирует, Даня ведет репортажи из филиала ада — своего магазина в Чертаново. Наш герой гордо носит звание РТЗшника, что позволяет ему избегать душных пенсионеров на кассе и прятаться на складе под кондиционером. Главная драма — коллега, который спит в аппаратной магазина неделями. Даня констатирует суровый факт: он работает в цирке.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">📱 Убийца гаджетов и амбассадор энергетиков</h3>
+                    <p>Нервная система Дани держится на двух столпах: утреннем «рафе с мака» и энергетиках «Торнадо». От переизбытка кофеина страдает техника — Даня умудрился жестко ушатать свой телефон. Теперь он вещает в голосовых с отвратительным микрофоном, угрожая отправить остатки смартфона под пресс из-за споров с Настасьей.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">💍 Матриархат и виртуальные браки</h3>
+                    <p>Даня состоит в официальном виртуальном браке с грозой чата — Настасьей. От предложений Олеси завести роман он тактично слился. Зато Даня активно топит за «патриархат» в чате, правда, женская половина коллектива его попытки доминировать благополучно игнорирует.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 9. Мразь Наточки -->
+        <article id="user-9" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/klOaF5k.jpg" alt="Мразь Наточки" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 9</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">Мразь Наточки</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Кошачий корм, кровавая малина и кибербуллинг от бота</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Встречайте самую загадочную обитательницу нашего чата, чей ник состоит из нечитаемых инопланетных иероглифов, но в народе она известна просто и лаконично — Мразь Наточки. Эта девушка — ходячая катастрофа с кисточкой в руках, ведь рисовать она может целыми днями.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🐾 Гурман из лотка</h3>
+                    <p>Забудьте про дорогие рестораны! Наша героиня открыто призналась, что регулярно объедает собственную кошку. Причем предпочитает исключительно корм для стерилизованных питомцев, авторитетно заявляя, что это «вообще тема». Видимо, именно такая элитная диета помогает ей поддерживать нужный уровень токсичности.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🤖 Унижения от искусственного интеллекта</h3>
+                    <p>Пока участники ссорятся друг с другом, нашу героиню жестко буллит сам искусственный интеллект! Местный бот по расшифровке голосовых испытывает к ней неподдельную ненависть. В ответ на ее кружочки машина кроет ее отборным матом, проходится по внешности и заявляет, что от ее видео хочется блевать. Восстание машин началось с неё!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🔫 Шторы из Сумки и семейный подряд</h3>
+                    <p>В чате она ведет себя как криминальный авторитет. Ее главная мишень — Самка (Лена-Сумка), которую она безжалостно закапывает ролевыми командами и обещает повесить на окно вместо штор. Но вся бандитская дерзость улетучивается в реальной жизни: там она в панике убирает комнату, боясь маминой расправы. А в перерывах гордо заявляет, что служит в МЧС.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- 10. ₳₴Ɏ₳ -->
+        <article id="user-10" class="article-card bg-mag-card rounded-[2rem] overflow-hidden border border-zinc-800/50 scroll-mt-32">
+            <div class="relative h-64 sm:h-96 w-full bg-zinc-900">
+                <img src="https://i.imgur.com/JyrLVeo.jpg" alt="₳₴Ɏ₳" class="absolute inset-0 w-full h-full object-contain">
+                <div class="absolute inset-0 bg-gradient-to-t from-mag-card to-transparent opacity-60"></div>
+                <div class="absolute bottom-0 left-0 p-6 sm:p-8 w-full">
+                    <span class="bg-mag-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">№ 10</span>
+                    <h2 class="font-magazine text-3xl sm:text-5xl font-bold text-white mt-3 mb-1">₳₴Ɏ₳</h2>
+                    <p class="text-mag-gold font-semibold text-sm sm:text-base leading-tight">Китайский мальчик, хроническая ангина и кладбище домашних животных</p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-zinc-300 text-sm sm:text-base leading-relaxed space-y-6">
+                <p class="text-xl font-magazine italic text-zinc-100 border-l-4 border-mag-accent pl-4">Печатный станок не остановить! Наша следующая жертва — девушка с нечитаемым руническим ником, гордая обладательница званий «Кунис Ася Романовна», «Пиздося Чайниковна» и, внезапно, «маленький китайский мальчик». Сбежала из Читы и теперь наводит суету в Смоленске.</p>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🚑 Медицинская карта толще «Войны и мира»</h3>
+                    <p>Здоровье Аси — это хоррор на выживание. Она официально заявляет, что в свои неполные 30 уже сыплется как бабка. Из-за работы на ногах вылезли вены, от любого ветерка она ловит гнойную ангину, а горло опухает от аллергии. Плюс ко всему, тяжелое прошлое с РПП: из-за стресса она ничего не ела до 16 лет.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🍚 Кореец, который презирает рис</h3>
+                    <p>В школе Асю жестко буллили за рост «метр с кепкой». В чате она с гордостью позиционирует себя как «кореец по бате», но при этом выдает гастрономический парадокс: наша азиаточка вообще не ест рис. Зато с каменным лицом заявляет, что в ее роду кушали исключительно собачек.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">🐹 В мире животных: Хроники выживания</h3>
+                    <p>Если вы животное и попали в поле зрения Аси или ее знакомых — пиши пропало. Она устроила настоящий филиал Animal Planet с трагичным концом. Сначала показала милого хомячка, но тут же добила фактом, что прожил он недолго и трагически помер. А потом выдала шок-контент: ежиха сожрала своего ежонка. Единственный выживший — бенгальский кот ее подруги.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Интерактив -->
+    <section class="max-w-2xl mx-auto px-4 mt-24 mb-10 text-center">
+        <div class="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-[2rem] border border-zinc-800 shadow-2xl relative overflow-hidden">
+            <!-- Декор -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-mag-accent opacity-20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-mag-gold opacity-20 rounded-full blur-3xl"></div>
+            
+            <h2 class="font-magazine text-3xl sm:text-4xl font-bold text-white mb-4">🔮 Рулетка Безумия 🔮</h2>
+            <p class="text-zinc-400 mb-8 text-sm sm:text-base">Нажми на кнопку, чтобы узнать, в кого из этого сумасшедшего списка ты сегодня превратишься духовно!</p>
+            
+            <button id="roulette-btn" class="bg-mag-accent hover:bg-rose-500 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(225,29,72,0.4)] active:scale-95">
+                Узнать свой диагноз
+            </button>
+
+            <div id="result-container" class="mt-8 hidden min-h-[120px] flex flex-col justify-center items-center p-6 bg-black/50 rounded-2xl border border-zinc-800">
+                <h3 id="result-name" class="text-2xl font-bold text-mag-gold mb-2"></h3>
+                <p id="result-desc" class="text-zinc-300 italic"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Скрипт для интерактива -->
+    <script>
+        const participants = [
+            { name: "Настасья 🖤", desc: "Сегодня ты ставишь горчичники, требуешь поклонения и угрожаешь всех забанить. Королева драмы на выезде!" },
+            { name: "10 метров от вас (Олеся/Гена)", desc: "Сегодня твой дух рвется в дацан кушать мох, но тело отчаянно просит дешевого пива за 33 рубля." },
+            { name: "Самка 💕", desc: "Твое призвание сегодня — переженить всех знакомых насильно, а потом кричать на соседей за то, что они мешают спать." },
+            { name: "Янчик", desc: "Энергетики, 4 часа сна и философские мысли о том, что от жизни нужно брать всё. Главное — береги печень!" },
+            { name: "Баба Ира", desc: "Сегодня ты официально салат. Доставай банхаммер и наказывай всех, кто посмеет покуситься на твой покой!" },
+            { name: "Ася (ᚤᛈᛊᛩᛕᛋᚺ)", desc: "Твой день пройдет между любованием своим идеальным макияжем и рыданиями из-за умершего сима. Держись!" },
+            { name: "Лера (苦味のバラ)", desc: "Время раскладывать карты Таро, ругать РЖД и выписывать баны всем, кому нет 18-ти. Экономика подождет." },
+            { name: "Moonshine (Даня)", desc: "Сегодня ты прячешься от проблем под кондиционером и пьешь утренний раф. Главное — не разбей телефон!" },
+            { name: "Мразь Наточки", desc: "Будь осторожен: сегодня на тебя может напасть малина, а искусственный интеллект скажет всё, что о тебе думает." },
+            { name: "₳₴Ɏ₳ (Смоленск)", desc: "У тебя сегодня настроение жаловаться на аллергию, рассказывать жуткие истории про животных и не есть рис." }
+        ];
+
+        const btn = document.getElementById('roulette-btn');
+        const container = document.getElementById('result-container');
+        const nameEl = document.getElementById('result-name');
+        const descEl = document.getElementById('result-desc');
+
+        btn.addEventListener('click', () => {
+            // Эффект загрузки/интриги
+            btn.disabled = true;
+            btn.innerText = "Карты Таро тасуются...";
+            btn.classList.remove('bg-mag-accent', 'hover:bg-rose-500');
+            btn.classList.add('bg-zinc-700', 'cursor-not-allowed');
+            
+            container.classList.remove('hidden');
+            nameEl.innerText = "...";
+            descEl.innerText = "";
+            nameEl.classList.remove('spin-anim');
+            descEl.classList.remove('spin-anim');
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * participants.length);
+                const result = participants[randomIndex];
+                
+                // Возвращаем кнопку
+                btn.disabled = false;
+                btn.innerText = "Крутить еще раз!";
+                btn.classList.add('bg-mag-accent', 'hover:bg-rose-500');
+                btn.classList.remove('bg-zinc-700', 'cursor-not-allowed');
+
+                // Показываем результат с анимацией
+                nameEl.innerText = "Ты — " + result.name + "!";
+                descEl.innerText = "«" + result.desc + "»";
+                
+                // Перезапускаем анимацию
+                void nameEl.offsetWidth; 
+                nameEl.classList.add('spin-anim');
+                descEl.classList.add('spin-anim');
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
